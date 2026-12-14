@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "CashFlowEntry": {
+      "title": "CashFlowEntry",
+      "description": "Financial cash flow transaction (income or expense) for Britos Barbearia administration.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator who owns this cash flow entry.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Transaction direction: entrada (income) or saida (expense).",
+          "enum": ["entrada", "saida"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary of the service, sale, or expense.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "description": "Financial category for reporting.",
+          "enum": [
+            "Serviço",
+            "Produto",
+            "Insumo",
+            "Aluguel e Contas",
+            "Manutenção",
+            "Retirada",
+            "Outros"
+          ]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method used for the transaction.",
+          "enum": [
+            "Dinheiro",
+            "Pix",
+            "Cartão de Crédito",
+            "Cartão de Débito",
+            "Aproximação (NFC)"
+          ]
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Positive transaction amount in BRL cents."
+        },
+        "entryDate": {
+          "type": "string",
+          "description": "Transaction date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional notes for the transaction.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "description",
+        "category",
+        "paymentMethod",
+        "amountCents",
+        "entryDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Administrator UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator role identifier.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cashflow_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/CashFlowEntry" },
+      "description": "Private cash flow entries owned by the authenticated administrator."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted administrator access documents."
+    }
+  }
+}

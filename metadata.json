@@ -1,0 +1,6 @@
+{
+  "name": "Navalha & Corte — Agendamento pelo Web Zap",
+  "description": "Barbearia simples com escolha de serviços, barbeiros e agendamento rápido de horários diretamente pelo WhatsApp Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
